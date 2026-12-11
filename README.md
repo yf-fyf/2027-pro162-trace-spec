@@ -30,3 +30,9 @@ The pages also work when opened directly from a local copy (`file://`).
 ## License
 
 The code of this site is released under the MIT License; see `LICENSE`. The bundled third-party software keeps its own licenses: CodeMirror 6 and its dependencies (MIT), and the OCaml libraries compiled into the evaluator (js_of_ocaml, the OCaml standard library, MenhirLib, sedlex, gen, Yojson). See `THIRD-PARTY-NOTICES.txt` and the full license texts in `licenses/`. The SHA-256 hashes of the published files are listed in `MANIFEST.json`.
+
+## Submitted manuscript
+
+The paper was submitted on 2026-12-11. SHA-256 of the submitted PDF:
+
+    91366ed02c649bdf6a794cfa65b742209fff92a66885e4ae017da6782c27fcba
