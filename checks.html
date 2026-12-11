@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specification checks — supplementary material</title>
+<style>
+:root {
+  --bg: #f4f4f4;
+  --card: #ffffff;
+  --fg: #111111;
+  --muted: #606060;
+  --line: #dedede;
+  --accent: #404040;
+  --accent-fg: #ffffff;
+  --code-bg: #f7f7f7;
+  --gutter: #6b6b6b;
+  --bad: #9b440f;
+  --bad-bg: #fff1e6;
+  --syn-kw: #8a2f6e;
+  --syn-builtin: #005f94;
+  --syn-num: #8c4a00;
+  --syn-const: #8c4a00;
+  --syn-op: #3c4657;
+  --syn-paren: #566173;
+  --syn-comment: #2e6b4f;
+  --syn-name: #1c2330;
+  --syn-kw-run: #3c4657;
+  --syn-builtin-run: #1c2330;
+  --syn-num-run: #1c2330;
+  --syn-comment-run: #586373;
+  --syn-op-run: #1c2330;
+  --mark-line: #ececec;
+  --mark-line-fault: #fbf0e6;
+  --mark-arrow: #404040;
+  --mark-arrow-prev: #8c8c8c;
+  --mark-focus: #404040;
+  --mark-held: #a0457c;
+  --held-bg: #f7e1ee;
+  --held-fg: #5e1c45;
+  --now-bg: #404040;
+  --now-fg: #ffffff;
+  --hole: #a0457c;
+  --changed-0: #cdeedd;
+  --changed-1: #e2f4ea;
+  --changed-2: #f0f9f4;
+  --changed-bar: #00785a;
+  --read-bar: #0072b2;
+  --flash: #ffe680;
+  --iv: #4f5b6c;
+  --rewrite-bg: #f3f3f3;
+  --ax-bind: #5f6a7a;
+  --ax-emit: #00785a;
+  --ax-branch: #0072b2;
+  --ax-fault: #c24f00;
+  --guide: #a9b8b4;
+  --accent-hover: #292929;
+  --control-line: #b0b0b0;
+  --focus-ring: #767676;
+  --header-bg: #404040;
+  --header-fg: #ffffff;
+  --header-line: #b0b0b0;
+  --ok: #245caa;
+  --ok-bg: #eaf1fb;
+  --no: #a55416;
+  --no-bg: #fbf0e6;
+  --undecided: #6b4e00;
+  --undecided-bg: #fff8e1;
+  --breaks: #b8236e;
+  --breaks-bg: #fcf0f6;
+  color-scheme: light;
+}
+:root {
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "Noto Sans", "Noto Sans CJK JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.65; }
+a { color: var(--accent); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px max(16px, calc((100% - 1180px) / 2)); background: var(--header-bg); color: var(--header-fg); }
+.top h1 { font-size: 1.1rem; margin: 0; font-weight: 650; }
+.top h1 a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--header-line); }
+.top nav a { color: var(--header-fg); }
+.top nav { display: flex; gap: 12px; align-items: center; }
+button.ghost { font: inherit; font-size: .9rem; font-weight: 600; background: transparent; color: var(--fg); border: 1px solid var(--control-line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.top button.ghost { color: var(--header-fg); border-color: var(--header-line); }
+.top button.ghost:hover { background: rgba(255, 255, 255, .12); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+main { max-width: 1180px; margin: 0 auto; padding: 22px 16px 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 21px; margin: 0 0 18px; box-shadow: 0 2px 3px #00000004; }
+h2 { font-size: 1.25rem; margin: 0 0 6px; }
+h3 { font-size: 1rem; margin: 14px 0 6px; }
+.muted { color: var(--muted); }
+.small { font-size: .88rem; }
+code, pre { font-family: var(--mono); }
+pre.code { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 0; font-size: .85rem; line-height: 1.45; overflow-x: auto; white-space: pre; }
+.entries { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.entries .card { position: relative; display: flex; flex-direction: column; transition: border-color .15s, box-shadow .15s; }
+.entries .card h2 a { text-decoration: underline; text-underline-offset: 3px; }
+.entries .card h2 a::before { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.entries .card:hover { border-color: var(--accent); box-shadow: 0 3px 10px #0000001f; }
+.entries .card:focus-within { border-color: var(--accent); }
+.entries .card .open { margin: auto 0 0; padding-top: 12px; }
+.open-btn { display: inline-block; font-weight: 600; font-size: .95rem; background: var(--accent); color: var(--accent-fg); border-radius: 6px; padding: 6px 14px; }
+.entries .card:hover .open-btn { background: var(--accent-hover); }
+ul.tight { margin: 4px 0; padding-left: 1.3em; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; align-items: start; }
+.prog { min-width: 0; }
+.prog h3 { margin-top: 4px; }
+.prog .note { margin: 2px 0 6px; }
+table.verdicts { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 6px 0 4px; }
+table.verdicts th, table.verdicts td { border: 1px solid var(--line); padding: 5px 8px; text-align: center; vertical-align: middle; }
+table.verdicts th:first-child, table.verdicts td:first-child { text-align: left; }
+table.verdicts thead th { background: var(--code-bg); font-weight: 600; }
+.wrap-x { overflow-x: auto; }
+.v { display: inline-block; padding: 0 7px; border-radius: 4px; font-weight: 650; white-space: nowrap; }
+.v-satisfied { color: var(--ok); background: var(--ok-bg); border: 1px solid var(--ok); }
+.v-violated { color: var(--no); background: var(--no-bg); border: 1px dashed var(--no); }
+.v-undetermined { color: var(--undecided); background: var(--undecided-bg); border: 1px dashed var(--undecided); }
+.v-stopped { color: var(--breaks); background: var(--breaks-bg); border: 1px solid var(--breaks); }
+.foot { max-width: 1180px; margin: 0 auto; padding: 16px 16px 24px; border-top: 1px solid var(--line); text-align: center; }
+.foot a { color: inherit; }
+
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><a href="index.html">Supplementary material</a> › Specification checks</h1>
+  <nav><a href="execution.html">Execution viewer</a><a href="checks.html">Specification checks</a></nav>
+</header>
+<main>
+
+<section class="card">
+<h2>Specification checks on the examples of the paper</h2>
+<p>For each example, this page shows the specification, the model answer and the submissions, and the result of checking each item of the specification.
+The results were computed offline with the reference checker; this page displays the precomputed results and does not check programs itself.
+The model answer is given to the checker together with each submission.</p>
+<p class="small">Results: <span class="v v-satisfied">satisfied</span> <span class="v v-violated">violated</span> <span class="v v-undetermined">undetermined</span> <span class="v v-stopped">stopped by a fault</span></p>
+<p class="small">Contents: <a href="#circles">Three circles in a row</a> · <a href="#kuku">Multiplication table</a> · <a href="#tree">A function that draws a tree</a></p>
+</section>
+<section class="card" id="circles">
+<h2>Three circles in a row</h2>
+<p class="muted small">Section 2 (Fig. 1, Fig. 3, Table 1)</p>
+<p><b>Task.</b> Using a loop, draw three circles of diameter 30 in a row, evenly spaced, on a canvas of width 140 and height 100.</p>
+<h3>Specification</h3>
+<p class="note muted small">Fig. 3 (b).</p>
+<pre class="code">set C = {s in shape | kind(s) = ellipse};
+constraint :: &quot;three circles&quot;
+  count(C) = 3;
+constraint :: &quot;drawn in a loop&quot;
+  forall(s in C)(loops(s));
+constraint :: &quot;same call site, different iterations&quot;
+  forall(s, t in C)(loc(s) = loc(t))
+  /\ forall(s, t in C where s != t)(not same_iter(s, t));
+</pre>
+<h3>Results</h3>
+<div class="wrap-x"><table class="verdicts"><thead><tr><th>Item</th><th>(b) Model answer</th><th>(c) Three drawing calls written out</th><th>(d) The three calls inside for i in range(1)</th></tr></thead><tbody>
+<tr><td>three circles</td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td></tr>
+<tr><td>drawn in a loop</td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-violated">violated</span></td><td><span class="v v-satisfied">satisfied</span></td></tr>
+<tr><td>same call site, different iterations</td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-violated">violated</span></td><td><span class="v v-violated">violated</span></td></tr>
+</tbody></table></div>
+<h3>Model answer and submissions</h3>
+<div class="cols">
+<div class="prog">
+  <h3>(b) Model answer <span class="muted small">(also used as the model answer)</span></h3>
+  <p class="note muted small">Fig. 1 (b). The circles are drawn with a for statement. <a href="execution.html?ex=fig1-b">Open in the execution viewer</a>.</p>
+  <pre class="code">from p5 import *
+def setup():
+    size(140, 100)
+def draw():
+    for i in range(3):
+        circle(30 + 40 * i, 50, 30)
+run()
+</pre>
+</div>
+<div class="prog">
+  <h3>(c) Three drawing calls written out</h3>
+  <p class="note muted small">Fig. 1 (c). <a href="execution.html?ex=fig1-c">Open in the execution viewer</a>.</p>
+  <pre class="code">from p5 import *
+def setup():
+    size(140, 100)
+def draw():
+    circle(30, 50, 30)
+    circle(70, 50, 30)
+    circle(110, 50, 30)
+run()
+</pre>
+</div>
+<div class="prog">
+  <h3>(d) The three calls inside for i in range(1)</h3>
+  <p class="note muted small">Submission (d) of Section 2 and Table 1. The paper describes it in words; the code is reconstructed from that description. <a href="execution.html?ex=fig1-d">Open in the execution viewer</a>.</p>
+  <pre class="code">from p5 import *
+def setup():
+    size(140, 100)
+def draw():
+    for i in range(1):
+        circle(30, 50, 30)
+        circle(70, 50, 30)
+        circle(110, 50, 30)
+run()
+</pre>
+</div>
+</div>
+</section>
+<section class="card" id="kuku">
+<h2>Multiplication table</h2>
+<p class="muted small">Section 7 (the multiplication-table figure)</p>
+<p><b>Task.</b> Print the multiplication table in nine lines, with each product padded to two digits.</p>
+<h3>Specification</h3>
+<p class="note muted small">Part (c) of the figure.</p>
+<pre class="code">constraint :: &quot;nine lines&quot; nlines = 9;
+constraint :: &quot;rows 1 and 9&quot;
+  line(1) = &quot;  1  2  3  4  5  6  7  8  9&quot;
+  /\ line(9) = &quot;  9 18 27 36 45 54 63 72 81&quot;;
+constraint :: &quot;product in the j-th iteration&quot;
+  forall(i, j in 1..9)(exists(o in outpos)(
+    outtext(o) = &quot; &quot; + str(i * j) /\ line_of(o) = i
+    /\ loop_depth(o) = 2 /\ iter_is(o, j - 1)));
+constraint :: &quot;aligned by an if statement&quot;
+  uses(if) /\ branches_if;
+</pre>
+<h3>Results</h3>
+<div class="wrap-x"><table class="verdicts"><thead><tr><th>Item</th><th>Model answer</th><th>Two nested while loops</th><th>Nine string literals</th><th>Padding with a conditional expression</th></tr></thead><tbody>
+<tr><td>nine lines</td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td></tr>
+<tr><td>rows 1 and 9</td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td></tr>
+<tr><td>product in the j-th iteration</td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-violated">violated</span></td><td><span class="v v-satisfied">satisfied</span></td></tr>
+<tr><td>aligned by an if statement</td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-violated">violated</span></td><td><span class="v v-violated">violated</span></td></tr>
+</tbody></table></div>
+<h3>Model answer and submissions</h3>
+<div class="cols">
+<div class="prog">
+  <h3>Model answer <span class="muted small">(also used as the model answer)</span></h3>
+  <p class="note muted small">Part (a) of the figure. <a href="execution.html?ex=kuku-model">Open in the execution viewer</a>.</p>
+  <pre class="code">for i in range(1, 10):
+    for j in range(1, 10):
+        p = i * j
+        if p &lt; 10:
+            print(&quot; &quot;, end=&quot;&quot;)
+        print(&quot; &quot; + str(p), end=&quot;&quot;)
+    print()
+</pre>
+</div>
+<div class="prog">
+  <h3>Two nested while loops</h3>
+  <p class="note muted small">Described in the text of Section 7: the kind of loop does not matter. <a href="execution.html?ex=kuku-while">Open in the execution viewer</a>.</p>
+  <pre class="code">i = 1
+while i &lt;= 9:
+    j = 1
+    while j &lt;= 9:
+        p = i * j
+        if p &lt; 10:
+            print(&quot; &quot;, end=&quot;&quot;)
+        print(&quot; &quot; + str(p), end=&quot;&quot;)
+        j = j + 1
+    print()
+    i = i + 1
+</pre>
+</div>
+<div class="prog">
+  <h3>Nine string literals</h3>
+  <p class="note muted small">Described in the text of Section 7: the output requirements are also satisfied. <a href="execution.html?ex=kuku-strings">Open in the execution viewer</a>.</p>
+  <pre class="code">print(&quot;  1  2  3  4  5  6  7  8  9&quot;)
+print(&quot;  2  4  6  8 10 12 14 16 18&quot;)
+print(&quot;  3  6  9 12 15 18 21 24 27&quot;)
+print(&quot;  4  8 12 16 20 24 28 32 36&quot;)
+print(&quot;  5 10 15 20 25 30 35 40 45&quot;)
+print(&quot;  6 12 18 24 30 36 42 48 54&quot;)
+print(&quot;  7 14 21 28 35 42 49 56 63&quot;)
+print(&quot;  8 16 24 32 40 48 56 64 72&quot;)
+print(&quot;  9 18 27 36 45 54 63 72 81&quot;)
+</pre>
+</div>
+<div class="prog">
+  <h3>Padding with a conditional expression</h3>
+  <p class="note muted small">Described in the text of Section 7: only if statements emit Br. <a href="execution.html?ex=kuku-condexpr">Open in the execution viewer</a>.</p>
+  <pre class="code">for i in range(1, 10):
+    for j in range(1, 10):
+        p = i * j
+        print(&quot; &quot; if p &lt; 10 else &quot;&quot;, end=&quot;&quot;)
+        print(&quot; &quot; + str(p), end=&quot;&quot;)
+    print()
+</pre>
+</div>
+</div>
+</section>
+<section class="card" id="tree">
+<h2>A function that draws a tree</h2>
+<p class="muted small">Section 7 (the tree figure)</p>
+<p><b>Task.</b> Define a function draw_tree(x, y) and use it to draw three trees. A tree consists of a brown rectangular trunk and a green circular leaf.</p>
+<h3>Specification</h3>
+<p class="note muted small">Part (c) of the figure. The group declaration adds the first item (distinct trees share no shape).</p>
+<pre class="code">group tree(trunk, leaf) =
+  kind(trunk) = rect /\ h(trunk) &gt; w(trunk)
+  /\ kind(leaf) = ellipse /\ aligned_x(trunk, leaf, 2)
+  /\ above(leaf, trunk, 0) /\ overlaps(leaf, trunk, 0);
+constraint :: &quot;three trees&quot; count(tree) = 3;
+constraint :: &quot;brown trunk, green leaf&quot;
+  forall(t in tree)(
+    near_color(t.trunk, rgb(130, 80, 30), 30)
+    /\ near_color(t.leaf, rgb(40, 160, 60), 30));
+constraint :: &quot;leaf drawn after trunk&quot;
+  forall(t in tree)(on_top_of(t.leaf, t.trunk));
+constraint :: &quot;three calls of draw_tree&quot;
+  calls(&quot;draw_tree&quot;) = 3;
+constraint :: &quot;same call&quot;
+  forall(t in tree)(same_call(t.trunk, t.leaf, &quot;draw_tree&quot;));
+</pre>
+<h3>Results</h3>
+<div class="wrap-x"><table class="verdicts"><thead><tr><th>Item</th><th>Model answer</th><th>Three trees at the same place</th><th>Leaf drawn outside draw_tree</th></tr></thead><tbody>
+<tr><td>distinct trees share no shape (added by the group declaration)</td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td></tr>
+<tr><td>three trees</td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-violated">violated</span></td><td><span class="v v-satisfied">satisfied</span></td></tr>
+<tr><td>brown trunk, green leaf</td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td></tr>
+<tr><td>leaf drawn after trunk</td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td></tr>
+<tr><td>three calls of draw_tree</td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td></tr>
+<tr><td>same call</td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-satisfied">satisfied</span></td><td><span class="v v-violated">violated</span></td></tr>
+</tbody></table></div>
+<h3>Model answer and submissions</h3>
+<div class="cols">
+<div class="prog">
+  <h3>Model answer <span class="muted small">(also used as the model answer)</span></h3>
+  <p class="note muted small">Part (a) of the figure. <a href="execution.html?ex=tree-model">Open in the execution viewer</a>.</p>
+  <pre class="code">from p5 import *
+def setup():
+    size(400, 400)
+def draw_tree(x, y):
+    fill(130, 80, 30)
+    rect(x - 10, y - 60, 20, 60)
+    fill(40, 160, 60)
+    circle(x, y - 80, 60)
+def draw():
+    draw_tree(80, 350)
+    draw_tree(200, 350)
+    draw_tree(320, 350)
+run()
+</pre>
+</div>
+<div class="prog">
+  <h3>Three trees at the same place</h3>
+  <p class="note muted small">Described in the text of Section 7: only one tree remains visible. <a href="execution.html?ex=tree-same-place">Open in the execution viewer</a>.</p>
+  <pre class="code">from p5 import *
+def setup():
+    size(400, 400)
+def draw_tree(x, y):
+    fill(130, 80, 30)
+    rect(190, 290, 20, 60)
+    fill(40, 160, 60)
+    circle(200, 270, 60)
+def draw():
+    draw_tree(80, 350)
+    draw_tree(200, 350)
+    draw_tree(320, 350)
+run()
+</pre>
+</div>
+<div class="prog">
+  <h3>Leaf drawn outside draw_tree</h3>
+  <p class="note muted small">Described in the text of Section 7: violates only the item same call. <a href="execution.html?ex=tree-leaf-outside">Open in the execution viewer</a>.</p>
+  <pre class="code">from p5 import *
+def setup():
+    size(400, 400)
+def draw_tree(x, y):
+    fill(130, 80, 30)
+    rect(x - 10, y - 60, 20, 60)
+def draw():
+    draw_tree(80, 350)
+    draw_tree(200, 350)
+    draw_tree(320, 350)
+    fill(40, 160, 60)
+    circle(80, 270, 60)
+    circle(200, 270, 60)
+    circle(320, 270, 60)
+run()
+</pre>
+</div>
+</div>
+</section>
+
+</main>
+<footer class="foot muted small">MIT License (<a href="LICENSE">LICENSE</a>). Third-party software: <a href="THIRD-PARTY-NOTICES.txt">notices</a>. These pages load nothing from other sites and send nothing anywhere.</footer>
+</body>
+</html>

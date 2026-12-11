@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplementary material</title>
+<style>
+:root {
+  --bg: #f4f4f4;
+  --card: #ffffff;
+  --fg: #111111;
+  --muted: #606060;
+  --line: #dedede;
+  --accent: #404040;
+  --accent-fg: #ffffff;
+  --code-bg: #f7f7f7;
+  --gutter: #6b6b6b;
+  --bad: #9b440f;
+  --bad-bg: #fff1e6;
+  --syn-kw: #8a2f6e;
+  --syn-builtin: #005f94;
+  --syn-num: #8c4a00;
+  --syn-const: #8c4a00;
+  --syn-op: #3c4657;
+  --syn-paren: #566173;
+  --syn-comment: #2e6b4f;
+  --syn-name: #1c2330;
+  --syn-kw-run: #3c4657;
+  --syn-builtin-run: #1c2330;
+  --syn-num-run: #1c2330;
+  --syn-comment-run: #586373;
+  --syn-op-run: #1c2330;
+  --mark-line: #ececec;
+  --mark-line-fault: #fbf0e6;
+  --mark-arrow: #404040;
+  --mark-arrow-prev: #8c8c8c;
+  --mark-focus: #404040;
+  --mark-held: #a0457c;
+  --held-bg: #f7e1ee;
+  --held-fg: #5e1c45;
+  --now-bg: #404040;
+  --now-fg: #ffffff;
+  --hole: #a0457c;
+  --changed-0: #cdeedd;
+  --changed-1: #e2f4ea;
+  --changed-2: #f0f9f4;
+  --changed-bar: #00785a;
+  --read-bar: #0072b2;
+  --flash: #ffe680;
+  --iv: #4f5b6c;
+  --rewrite-bg: #f3f3f3;
+  --ax-bind: #5f6a7a;
+  --ax-emit: #00785a;
+  --ax-branch: #0072b2;
+  --ax-fault: #c24f00;
+  --guide: #a9b8b4;
+  --accent-hover: #292929;
+  --control-line: #b0b0b0;
+  --focus-ring: #767676;
+  --header-bg: #404040;
+  --header-fg: #ffffff;
+  --header-line: #b0b0b0;
+  --ok: #245caa;
+  --ok-bg: #eaf1fb;
+  --no: #a55416;
+  --no-bg: #fbf0e6;
+  --undecided: #6b4e00;
+  --undecided-bg: #fff8e1;
+  --breaks: #b8236e;
+  --breaks-bg: #fcf0f6;
+  color-scheme: light;
+}
+:root {
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "Noto Sans", "Noto Sans CJK JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.65; }
+a { color: var(--accent); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px max(16px, calc((100% - 1180px) / 2)); background: var(--header-bg); color: var(--header-fg); }
+.top h1 { font-size: 1.1rem; margin: 0; font-weight: 650; }
+.top h1 a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--header-line); }
+.top nav a { color: var(--header-fg); }
+.top nav { display: flex; gap: 12px; align-items: center; }
+button.ghost { font: inherit; font-size: .9rem; font-weight: 600; background: transparent; color: var(--fg); border: 1px solid var(--control-line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.top button.ghost { color: var(--header-fg); border-color: var(--header-line); }
+.top button.ghost:hover { background: rgba(255, 255, 255, .12); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+main { max-width: 1180px; margin: 0 auto; padding: 22px 16px 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 21px; margin: 0 0 18px; box-shadow: 0 2px 3px #00000004; }
+h2 { font-size: 1.25rem; margin: 0 0 6px; }
+h3 { font-size: 1rem; margin: 14px 0 6px; }
+.muted { color: var(--muted); }
+.small { font-size: .88rem; }
+code, pre { font-family: var(--mono); }
+pre.code { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 0; font-size: .85rem; line-height: 1.45; overflow-x: auto; white-space: pre; }
+.entries { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.entries .card { position: relative; display: flex; flex-direction: column; transition: border-color .15s, box-shadow .15s; }
+.entries .card h2 a { text-decoration: underline; text-underline-offset: 3px; }
+.entries .card h2 a::before { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.entries .card:hover { border-color: var(--accent); box-shadow: 0 3px 10px #0000001f; }
+.entries .card:focus-within { border-color: var(--accent); }
+.entries .card .open { margin: auto 0 0; padding-top: 12px; }
+.open-btn { display: inline-block; font-weight: 600; font-size: .95rem; background: var(--accent); color: var(--accent-fg); border-radius: 6px; padding: 6px 14px; }
+.entries .card:hover .open-btn { background: var(--accent-hover); }
+ul.tight { margin: 4px 0; padding-left: 1.3em; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; align-items: start; }
+.prog { min-width: 0; }
+.prog h3 { margin-top: 4px; }
+.prog .note { margin: 2px 0 6px; }
+table.verdicts { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 6px 0 4px; }
+table.verdicts th, table.verdicts td { border: 1px solid var(--line); padding: 5px 8px; text-align: center; vertical-align: middle; }
+table.verdicts th:first-child, table.verdicts td:first-child { text-align: left; }
+table.verdicts thead th { background: var(--code-bg); font-weight: 600; }
+.wrap-x { overflow-x: auto; }
+.v { display: inline-block; padding: 0 7px; border-radius: 4px; font-weight: 650; white-space: nowrap; }
+.v-satisfied { color: var(--ok); background: var(--ok-bg); border: 1px solid var(--ok); }
+.v-violated { color: var(--no); background: var(--no-bg); border: 1px dashed var(--no); }
+.v-undetermined { color: var(--undecided); background: var(--undecided-bg); border: 1px dashed var(--undecided); }
+.v-stopped { color: var(--breaks); background: var(--breaks-bg); border: 1px solid var(--breaks); }
+.foot { max-width: 1180px; margin: 0 auto; padding: 16px 16px 24px; border-top: 1px solid var(--line); text-align: center; }
+.foot a { color: inherit; }
+
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Supplementary material</h1>
+  <nav><a href="execution.html">Execution viewer</a><a href="checks.html">Specification checks</a></nav>
+</header>
+<main>
+
+<section class="card">
+<h2>A Trace-Based Specification Framework for Programming Exercises</h2>
+<p>This site is the supplementary material of the paper. It lets you run the examples of the paper and see the results of checking them against their specifications.
+Everything runs in your browser; nothing is sent anywhere.</p>
+</section>
+<div class="entries">
+<section class="card">
+<h2><a class="card-link" href="execution.html">Execution viewer</a></h2>
+<p>Runs a program of the surface language with an implementation of the paper's semantics and replays its execution step by step: loops and their iterations, calls, branches, output and drawing.</p>
+<ul class="tight small">
+<li>Choose an example and press <b>Run</b>; then step with <b>Next</b> / <b>Back</b> or the arrow keys.</li>
+<li>Change the step size (expression, line, event, drawing) to move by larger units.</li>
+<li>You can also edit the program and run it again.</li>
+</ul>
+<p class="open"><span class="open-btn" aria-hidden="true">Open the execution viewer →</span></p>
+</section>
+<section class="card">
+<h2><a class="card-link" href="checks.html">Specification checks</a></h2>
+<p>For each example of the paper, shows the specification, the model answer, the submissions and the result of checking each item of the specification.</p>
+<ul class="tight small">
+<li>The results were computed offline with the reference checker and are displayed as they are.</li>
+<li>Each program that appears in the execution viewer has a link to it.</li>
+</ul>
+<p class="open"><span class="open-btn" aria-hidden="true">Open the specification checks →</span></p>
+</section>
+</div>
+<section class="card">
+<h2>Examples in the execution viewer</h2>
+<ul class="tight">
+<li><a href="execution.html?ex=fig1-b">Three circles in a row: (b) Model answer</a></li>
+<li><a href="execution.html?ex=fig1-c">Three circles in a row: (c) Three drawing calls written out</a></li>
+<li><a href="execution.html?ex=fig1-d">Three circles in a row: (d) The three calls inside for i in range(1)</a></li>
+<li><a href="execution.html?ex=kuku-model">Multiplication table: Model answer</a></li>
+<li><a href="execution.html?ex=kuku-while">Multiplication table: Two nested while loops</a></li>
+<li><a href="execution.html?ex=kuku-strings">Multiplication table: Nine string literals</a></li>
+<li><a href="execution.html?ex=kuku-condexpr">Multiplication table: Padding with a conditional expression</a></li>
+<li><a href="execution.html?ex=tree-model">A function that draws a tree: Model answer</a></li>
+<li><a href="execution.html?ex=tree-same-place">A function that draws a tree: Three trees at the same place</a></li>
+<li><a href="execution.html?ex=tree-leaf-outside">A function that draws a tree: Leaf drawn outside draw_tree</a></li>
+</ul>
+</section>
+
+</main>
+<footer class="foot muted small">MIT License (<a href="LICENSE">LICENSE</a>). Third-party software: <a href="THIRD-PARTY-NOTICES.txt">notices</a>. These pages load nothing from other sites and send nothing anywhere.</footer>
+</body>
+</html>
